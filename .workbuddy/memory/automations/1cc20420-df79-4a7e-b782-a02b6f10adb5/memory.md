@@ -1,5 +1,18 @@
 # 4号站EV博客自动化 (1cc20420) 执行记录
 
+## 2026-11-30 run54 ✅ 40/40 完成闭环（残留批次救援）
+- 到场发现 11-27 人工批次 run54 残留40篇未闭环(untracked, 索引/sitemap/git均未动, _gen_run54_b1..b5脚本在库), 走修复流水线而非重写
+- 处置: ①删除2篇撞题GEO(which-electric-dump-truck-best-mining-guide撞run22前老文/do-electric-trucks-need-special-driver-licenses撞run44) ②run36管线+_run54fix_data.py新生成2篇全新GEO(how-long-does-an-electric-truck-last→r32 geo_reliable模板/te8p/saudi-arabia + can-electric-trucks-be-repaired-locally→r36 geo_maint模板/kt5j/ghana, lifespan与repaired-locally均grep零覆盖)
+- _fix_run54.py(仿run19): desc重写x40(150-160含核心词, 标题截断+后缀梯子), 词数扩写20篇(charging块插至1260+, 最终1279-1702), payment篇GEO四要素补齐(Quick answer+3问句H2改名+FAQ 5条+FAQPage schema, 词数1235->1556), _fix_run54_links.py补4篇缺型号内链(china-policy/payment/roro/insurance)
+- 坑: fix_desc核心词检查只搜"ev truck"漏了"electric truck"→12篇误报MAKEDESC_FAIL(145-149差1-5字符), _fix_run54_desc.py二遍修好(原来多为already_ok); 教训(54): 核心词判定必须同时搜 electric truck AND ev truck
+- QA _qa_run54.py(links正则兼容绝对URL——残留批次用 https://dongfengevtrucks.com/... 绝对内链, 与相对链接等效, QA放行) 一轮 FAILS 0
+- _update_index_run54.py(卡片数据直接读HTML文件, 残留批次无TOPICS) 插40卡片(<!--1130batch-->, 锚1126batch前)+sitemap 40条(2090->2130)
+- Git: b00e9a5 直连push成功, ls-remote=HEAD一致, 3篇抽样线上首轮即200; 工作区干净
+- IndexNow: 40条 HTTP 200(curl --data-binary, payload用后rm; 坑: git show --name-only含index.html需过滤否则41条); last_run.txt两处均已写2026-11-30
+- 累计: blog 2016->2056篇(含index), sitemap 2130条
+- 教训(55): 残留批次质量参差时修复流水线(desc重写/扩写块/GEO补件/补链)比重写省时; 扩写循环带1260断点后二遍运行不会重复插块, 但GEO补件函数无幂等保护(Quick answer检查有/FAQ块无), 二遍脚本必须拆开
+- GEO模板使用状态: r32 geo_reliable + r36 geo_maint本轮已用(各2次); 下轮可选r33(geo_smallfleet/geo_towing, run49用)或r35(geo_lease/geo_daily, run51用)换新问句; 常规角度下轮可选r33/r34包(run51/52后)或r35八角度(run49后)
+
 ## 2026-11-16 run45 ✅ 40/40 完成闭环
 - 角度包复用: _run45_data.py + _gen_run45.py, run36原生十角度(nightops/telematics/service/chargemgmt/greenfinance/airquality/regen/depotlayout/sla/recruit) + run35 GEO包(geo_lease/geo_daily)经PICK注入R36; net_of内嵌(geo_lease/geo_daily→tco)
 - 20车型(kt1d/kt3e/kt3f特种车首用夜班/招聘/绿贷角度)/27市场/12角度; GEO 2篇: should-you-buy-or-lease-electric-trucks-in-the-gulf(te8m/uae) + how-many-kilometers-can-an-electric-truck-cover-per-day(tz5e/indonesia)
