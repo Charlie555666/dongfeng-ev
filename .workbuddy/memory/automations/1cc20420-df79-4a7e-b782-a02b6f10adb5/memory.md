@@ -382,3 +382,14 @@
 - IndexNow: 40条 HTTP 200(curl --data-binary, payload用后rm); last_run.txt两处均已写2026-11-26
 - 累计: blog 1976→2016篇(含index), sitemap 2090条
 - GEO模板使用状态: r34 geo_tires/geo_generator本轮已用; 下轮可选r33(geo_smallfleet/geo_towing, run49用)或r32(geo_reliable/geo_stranded, run52用)换新问句; 常规角度下轮可选r36原生(run50后)或r33/r34包(run51/52后)
+
+## 2026-12-01 run55 ✅ 40/40 完成闭环
+- 角度包复用: _run55_data.py + _gen_run55.py, r33(repower/subscription/transmission/scope3, run33/43后首用) + r34(commissioning/corrosion/epto, run51后首用) + r36原生(service/telematics/nightops, run45后首用) + r33 GEO(geo_towing/geo_smallfleet, run49后首用)换新问句
+- 19车型/28市场/12角度; GEO 2篇: how-much-range-does-an-electric-truck-lose-when-towing(te9l/colombia) + can-a-small-fleet-run-electric-trucks-on-one-charger(kt5m/dominican-republic), 问句经全量title grep零撞题
+- desc: _patch_run55.py(自写, CTA剥离+10档后缀梯子) 首轮39过1 FAIL——"Electric dump truck"不含精确子串"electric truck"(复合词陷阱新变体), 手动改写后二轮40/40; 教训(56): 核心词判定的复合词陷阱也存在于"electric dump truck", 写desc时基础句尽量直接含"electric truck"原形
+- 生成词数1508-1673全在线; QA(_qa_run55.py=sed自run54, 通用untracked清单版)一轮FAILS 0
+- _update_index_run55.py(sed自run54, 三处替换: DATE/BATCH/anchor) 插40卡片(<!--1201batch-->, 锚1130batch前)+sitemap 40条(2130->2170)
+- Git: c0793db 直连push成功, ls-remote=HEAD一致; 3篇抽样线上首轮404→等180s重试全200(curl exit23无碍); 工作区干净
+- IndexNow: 40条 HTTP 200(curl --data-binary, payload用后rm); last_run.txt两处均已写2026-12-01
+- 累计: blog 2056->2096篇(含index), sitemap 2170条
+- GEO模板使用状态: r33 geo_towing/geo_smallfleet本轮已用(各累计2次); 下轮GEO可选r34(geo_tires/geo_generator, run53用)或r36 geo_payload(从未单独用? run36原生 geo_payload待确认使用史)换新问句; 常规角度下轮可选r35十角度(run44/49后)或r32(run53后)
