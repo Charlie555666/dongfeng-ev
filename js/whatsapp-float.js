@@ -8,6 +8,17 @@
     if (window.__dongfengWAInjected) return;
     window.__dongfengWAInjected = 1;
 
+    // --- GA4 inquiry tracking (2026-12-04) ---
+    function trackContact(method, loc) {
+        try { if (typeof gtag === 'function') { gtag('event', 'contact_click', { method: method, location: loc, page_path: location.pathname }); } } catch (e) {}
+    }
+    document.addEventListener('click', function(e) {
+        var a = e.target && e.target.closest ? e.target.closest('a') : null;
+        if (!a || !a.href) return;
+        if (/wa\.me|api\.whatsapp\.com/.test(a.href)) trackContact('whatsapp', a.classList.contains('wa-float') ? 'float' : 'inline');
+        else if (/^mailto:/i.test(a.href)) trackContact('email', 'inline');
+    }, true);
+
     // Inject CSS
     var style = document.createElement('style');
     style.textContent =
