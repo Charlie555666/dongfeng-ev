@@ -433,3 +433,14 @@
 - 40篇写入 blog/（r31角度包+2 GEO），QA全过；索引/sitemap更新；commit d26faba 推送成功
 - 验证闭环：ls-remote=HEAD=d26faba；3篇线上200（首轮404为Pages缓存，3分钟后通过）；IndexNow 40条 200
 - last_run.txt 两处均已写 2026-12-07
+
+## 2026-12-08 run61 ✅ 40/40 完成闭环
+- 角度包复用: _run61_data.py + _gen_run61.py, r35十角度(intermodal/supermarket/concrete/weighbridge/geofence/energy/grid/dispatch/bodybuild/scorecard, 自run56后复用全新组合) + r34 GEO(geo_tires/geo_generator, 自run53后)换新问句经PICK注入run36管线
+- 17车型/23市场/12角度; GEO 2篇新问句: which-tires-are-best-for-electric-trucks(tz5e/philippines) + how-big-a-generator-to-charge-an-electric-truck(te8p/ethiopia), 问句经grep零撞题
+- desc初稿4条148-149偏短; 教训(59): Edit工具desc补丁再次出现"报成功未持久化"(教训35/50重现), 2条Edit未落盘, 改python replace补丁(断言count==1)一次修好——desc微调一律走python replace, 别用Edit
+- 生成词数1595-1693全在线(GEO两篇1638/1658余量充足); QA(_qa_run61.py=cp自run58通用untracked版)一轮 FAILS 0
+- _update_index_run61.py(sed自run58, 三处替换: DATE/BATCH=1208/anchor=1207batch) 插40卡片+sitemap 40条(2370->2410)
+- Git: 85200f8 blog + 227692b chore, 直连push成功, ls-remote直连Recv failure→代理10090验证=HEAD一致; 3篇抽样线上首轮全200(无需重试); 工作区干净, 无nul
+- IndexNow: 40条 HTTP 200(curl --data-binary, payload用后rm); last_run.txt两处均已写2026-12-08
+- 累计: blog 2256->2296篇(含index), sitemap 2410条
+- GEO模板使用状态: r34 geo_tires/geo_generator本轮已用(各累计3次: run48/53/61); 下轮GEO可选r35(geo_lease/geo_daily, run56用)或r36(geo_maint/geo_payload, run57用)或r33(geo_smallfleet/geo_towing, run55用)换新问句; 常规角度下轮可选r32九角度(run57后)或r36原生(run58后)或r33/r34包(run55后)换新组合
