@@ -444,3 +444,15 @@
 - IndexNow: 40条 HTTP 200(curl --data-binary, payload用后rm); last_run.txt两处均已写2026-12-08
 - 累计: blog 2256->2296篇(含index), sitemap 2410条
 - GEO模板使用状态: r34 geo_tires/geo_generator本轮已用(各累计3次: run48/53/61); 下轮GEO可选r35(geo_lease/geo_daily, run56用)或r36(geo_maint/geo_payload, run57用)或r33(geo_smallfleet/geo_towing, run55用)换新问句; 常规角度下轮可选r32九角度(run57后)或r36原生(run58后)或r33/r34包(run55后)换新组合
+
+## 2026-12-09 run62 ✅ 40/40 完成闭环
+- 角度包复用: _run62_data.py + _gen_run62.py, r32九角度(reliability/rental/warehouse/agriculture/livestock/microgrid/used/hub/realrange, run57后复用全新组合) + r35 GEO(geo_lease/geo_daily, run56后)换新问句经PICK注入run36管线
+- 20车型/26市场/11角度; GEO 2篇新问句: what-does-it-cost-to-lease-an-electric-truck-per-month(kt5l/morocco) + how-many-deliveries-can-an-electric-truck-make-in-a-day(kt5j/bangladesh), 问句经grep零撞题
+- 撞组合1处(kta1/morocco/agriculture撞run38)→改cote-divoire; 三元组查重脚本(导入全部_run*_data比对)前置运行, 一轮定稿
+- desc初稿40条全部141-149偏短(教训56/58重现: 手写desc系统性短8-14字符, 初稿应按155-160写), _patch_run62.py后缀梯子法(7档, 正则行级取desc+断言count==1替换)一轮修好+NOCORE1条(saudi tz3v复合词陷阱)定点重写, 复验0 bad
+- 生成词数1490-1753全在线(GEO两篇1708/1753, 双口径余量充足); QA(_qa_run62.py=cp自run61通用untracked版)一轮 FAILS 0
+- _update_index_run62.py(sed自run61, 三处替换: DATE/BATCH=1209/anchor=1208batch) 插40卡片+sitemap 40条(2410->2450)
+- Git: 3431ddc 直连push Recv failure→代理10090推送成功, ls-remote直连失败→代理验证=HEAD一致; 3篇抽样线上首轮全200(无需重试); blog/sitemap工作区干净, 无nul
+- IndexNow: 40条 HTTP 200(git diff --name-only HEAD~1取URL清单, payload用后rm); last_run.txt两处均已写2026-12-09
+- 累计: blog 2296->2336篇(含index), sitemap 2450条
+- GEO模板使用状态: r35 geo_lease/geo_daily本轮已用(各累计4次: run45/51/56/62); 下轮GEO可选r36(geo_maint/geo_payload, run57用)或r33(geo_smallfleet/geo_towing, run55用)换新问句; 常规角度下轮可选r36原生(run58后)或r33/r34包(run55后)或r35十角度(run61后)换新组合
