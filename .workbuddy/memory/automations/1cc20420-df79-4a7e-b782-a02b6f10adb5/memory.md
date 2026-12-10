@@ -445,6 +445,18 @@
 - 累计: blog 2256->2296篇(含index), sitemap 2410条
 - GEO模板使用状态: r34 geo_tires/geo_generator本轮已用(各累计3次: run48/53/61); 下轮GEO可选r35(geo_lease/geo_daily, run56用)或r36(geo_maint/geo_payload, run57用)或r33(geo_smallfleet/geo_towing, run55用)换新问句; 常规角度下轮可选r32九角度(run57后)或r36原生(run58后)或r33/r34包(run55后)换新组合
 
+## 2026-12-10 run63 ✅ 40/40 完成闭环
+- 角度包复用: _run63_data.py + _gen_run63.py, r33九常规角度(repower/subscription/tradein/transmission/scope3/fishery/forestry/ftz/parcel, run41/55后复用全新组合) + r33 GEO(geo_smallfleet/geo_towing, run55后)换新问句经PICK注入run36管线
+- 16车型/21市场/11角度; GEO 2篇新问句: what-can-an-electric-truck-tow-trailer-weight-limits(te9l/mexico) + is-an-electric-truck-fleet-practical-for-a-10-truck-operator(kt5m/philippines), 问句经title grep零撞题
+- 三元组查重前置(_check63.py导入全部_run*_data比对): 首轮10撞(repower chile/tradein kazakhstan/transmission uzbekistan/fishery vietnam/forestry colombia+malaysia+indonesia/ftz uae/parcel saudi/geo_towing chile), 全部改市场修复; 二轮剩2撞(forestry ghana/indonesia)再改cote-divoire/philippines, 三轮清零
+- desc初稿28条140-149偏短(教训56/58/62持续重现: 手写desc系统性短5-15字符), _patch_run63.py剥closer+梯子重配一轮修好28条, 复验0 bad
+- 生成词数1495-1642全在线(GEO两篇1576/1642); QA(_qa_run63.py=sed自run62)一轮 FAILS 0
+- _update_index_run63.py(sed自run62, 四处替换: DATE/BATCH=1210单独sed -i/anchor=1209batch) 插40卡片+sitemap 40条(2450->2490)
+- Git: 34b5eac 直连push成功, ls-remote=HEAD一致; 3篇抽样线上首轮全200(无需重试); blog/工作区干净, 无nul
+- IndexNow: 40条 HTTP 200(curl --data-binary, payload用后rm); last_run.txt两处均已写2026-12-10
+- 累计: blog 2336->2376篇(含index), sitemap 2490条
+- GEO模板使用状态: r33 geo_smallfleet/geo_towing本轮已用(各累计3次: run49/55/63); 下轮GEO可选r36(geo_maint/geo_payload, run57用)或r35(geo_lease/geo_daily, run62用)换新问句; 常规角度下轮可选r36原生(run58后)或r32九角度(run62后)或r35十角度(run61后)换新组合
+
 ## 2026-12-09 run62 ✅ 40/40 完成闭环
 - 角度包复用: _run62_data.py + _gen_run62.py, r32九角度(reliability/rental/warehouse/agriculture/livestock/microgrid/used/hub/realrange, run57后复用全新组合) + r35 GEO(geo_lease/geo_daily, run56后)换新问句经PICK注入run36管线
 - 20车型/26市场/11角度; GEO 2篇新问句: what-does-it-cost-to-lease-an-electric-truck-per-month(kt5l/morocco) + how-many-deliveries-can-an-electric-truck-make-in-a-day(kt5j/bangladesh), 问句经grep零撞题
