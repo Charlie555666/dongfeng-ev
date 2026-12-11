@@ -1,5 +1,16 @@
 # 4号站EV博客自动化 (1cc20420) 执行记录
 
+## 2026-12-11 run64 ✅ 40/40 完成闭环
+- 角度包复用: _run64_data.py + _gen_run64.py, r36原生十角度(nightops/telematics/service/chargemgmt/greenfinance/airquality/regen/depotlayout/sla/recruit, run58后复用全新组合) + r36原生GEO(geo_maint/geo_payload, run57后)换新问句, 全部原生无需PICK注入
+- 16车型/24市场/12角度; GEO 2篇新问句: how-much-does-electric-truck-maintenance-cost-per-year(kt5m/bangladesh) + how-do-you-maximize-payload-on-an-electric-truck(tz5e/nigeria), 问句经title grep零撞题
+- 三元组查重前置: 首轮5撞(telematics indonesia/regen kazakhstan/depotlayout saudi/sla uae/sla thailand)全改市场(pakistan/morocco/egypt/kuwait/dominican-republic); 教训(60): Edit工具对_run64_data.py部分持久化(5处只落2处且磁盘中途被patch脚本旧读覆盖), 市场修改一律走python replace脚本+断言count==1
+- desc初稿40条全部136-148偏短(教训56/58/62再重现), _patch_run64.py剥closer+10 filler×9 closer梯子选最接近155一轮修好, 复验0 bad
+- GEO payload篇生成1795词QA口径1811超限→Edit裁FAQ两句至1783(本次Edit正常落盘); 教训(61): r36 geo_payload模板QA口径约+16词, 生成目标应≤1780
+- QA(_qa_run64.py=sed自run63)二轮 FAILS 0; _update_index_run64.py(sed自run63, BATCH/anchor=1210batch)插40卡片(<!--1211batch-->)+sitemap 40条(2490->2530)
+- Git: 570521f 直连push成功, ls-remote=HEAD一致; 3篇抽样线上首轮全200; 工作区干净; IndexNow 40条 HTTP 200(payload用后rm); last_run.txt两处均已写2026-12-11
+- 累计: blog 2376->2416篇(含index), sitemap 2530条
+- GEO模板使用状态: r36 geo_maint/geo_payload本轮已用(各累计3次: run36/50/57+64); 下轮GEO可选r35(geo_lease/geo_daily, run62用)或r33(geo_smallfleet/geo_towing, run63用)换新问句; 常规角度下轮可选r32九角度(run62后)或r35十角度(run61后)或r33/r34包(run63后)换新组合
+
 ## 2026-11-30 run54 ✅ 40/40 完成闭环（残留批次救援）
 - 到场发现 11-27 人工批次 run54 残留40篇未闭环(untracked, 索引/sitemap/git均未动, _gen_run54_b1..b5脚本在库), 走修复流水线而非重写
 - 处置: ①删除2篇撞题GEO(which-electric-dump-truck-best-mining-guide撞run22前老文/do-electric-trucks-need-special-driver-licenses撞run44) ②run36管线+_run54fix_data.py新生成2篇全新GEO(how-long-does-an-electric-truck-last→r32 geo_reliable模板/te8p/saudi-arabia + can-electric-trucks-be-repaired-locally→r36 geo_maint模板/kt5j/ghana, lifespan与repaired-locally均grep零覆盖)
