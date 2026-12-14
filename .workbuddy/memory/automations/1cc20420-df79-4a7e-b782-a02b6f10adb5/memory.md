@@ -1,5 +1,19 @@
 # 4号站EV博客自动化 (1cc20420) 执行记录
 
+## 2026-12-14 run65 ✅ 40/40 完成闭环
+- last_run.txt 防重检查通过（上次 2026-12-11），未撞车
+- 角度包复用: _run65_data.py + _gen_run65.py, r35十角度(intermodal/supermarket/concrete/weighbridge/geofence/energy/grid/dispatch/bodybuild/scorecard, run61后复用全新组合) + r33 GEO(geo_towing/geo_smallfleet, run63后)换新问句经PICK注入run36管线
+- 17车型/25市场/12角度; GEO 2篇新问句: what-do-you-need-to-tow-a-trailer-with-an-electric-truck(te8p/dominican-republic) + how-much-does-it-cost-a-small-fleet-to-switch-to-electric-trucks(kt5l/tanzania), 问句经ls grep零撞题
+- 三元组查重前置(_check65.py导入全部_run*_data比对): 首轮10撞(te9l nigeria intermodal/te8p morocco intermodal/kt5m uae supermarket/kt9x uae concrete/tz8j indonesia concrete/tz5e nigeria weighbridge/te8p saudi energy/tz5y chile energy/kt3f nigeria bodybuild/geo_towing te8p kuwait), 全部改市场(ethiopia/tanzania/kuwait/qatar/thailand/cote-divoire/uae/peru/ghana/dominican-republic); 二轮2撞(te8p uae energy→jordan, kt3f ghana bodybuild→kenya); 三轮1撞(kt3f kenya bodybuild→algeria)清零
+- desc初稿36/40在线, 4条148-149偏短(教训56/58/62/64减轻但未根除), 随查重补丁一并修复, 复验0 bad
+- 生成词数1589-1701全在线(GEO两篇1589/1644); GEO四项验证通过(Quick answer/问句H2 4-5个/FAQ块5条/FAQPage+BlogPosting双schema); QA(_qa_run65.py=cp自run64通用untracked版)一轮 FAILS 0
+- _update_index_run65.py(sed自run64, DATE/BATCH=1214/anchor=1211batch) 插40卡片(<!--1214batch-->)+sitemap 40条(2530->2570)
+- Git: b43c84a 直连push成功, ls-remote=HEAD一致; 3篇抽样线上首轮全200(无需重试); 工作区干净, 无nul
+- IndexNow: 40条 HTTP 200(python构建payload到库内文件, curl --data-binary, 用后rm; 教训: Git Bash /tmp 与 Windows python 路径不互通, 临时文件放库内)
+- last_run.txt两处均已写2026-12-14
+- 累计: blog 2416->2456篇(含index), sitemap 2570条
+- GEO模板使用状态: r33 geo_towing/geo_smallfleet本轮已用(各累计4次: run49/55/63+65, run37另用geo_towing); 下轮GEO可选r36(geo_maint/geo_payload, run64用)或r35(geo_lease/geo_daily, run62用)换新问句; 常规角度下轮可选r32九角度(run62后)或r33/r34包(run63后)或r36原生(run64后)换新组合
+
 ## 2026-12-11 run64 ✅ 40/40 完成闭环
 - 角度包复用: _run64_data.py + _gen_run64.py, r36原生十角度(nightops/telematics/service/chargemgmt/greenfinance/airquality/regen/depotlayout/sla/recruit, run58后复用全新组合) + r36原生GEO(geo_maint/geo_payload, run57后)换新问句, 全部原生无需PICK注入
 - 16车型/24市场/12角度; GEO 2篇新问句: how-much-does-electric-truck-maintenance-cost-per-year(kt5m/bangladesh) + how-do-you-maximize-payload-on-an-electric-truck(tz5e/nigeria), 问句经title grep零撞题
