@@ -493,3 +493,14 @@
 - IndexNow: 40条 HTTP 200(git diff --name-only HEAD~1取URL清单, payload用后rm); last_run.txt两处均已写2026-12-09
 - 累计: blog 2296->2336篇(含index), sitemap 2450条
 - GEO模板使用状态: r35 geo_lease/geo_daily本轮已用(各累计4次: run45/51/56/62); 下轮GEO可选r36(geo_maint/geo_payload, run57用)或r33(geo_smallfleet/geo_towing, run55用)换新问句; 常规角度下轮可选r36原生(run58后)或r33/r34包(run55后)或r35十角度(run61后)换新组合
+
+## 2026-12-15 run66 ✅ 40/40 完成闭环
+- 角度包复用: _run66_data.py + _gen_run66.py, r31十一角度(customs4/airport3/resale4/carbon3/tender4/warranty3/safety3/maintenance4/solar4/training3/v2g3, run60后复用全新组合) + r34 GEO(geo_tires/geo_generator, run61后)换新问句经PICK注入run36管线
+- 16车型/28市场/13角度; GEO 2篇新问句: how-much-do-electric-truck-tires-cost-to-replace(tz5e/chile) + what-does-it-cost-to-charge-electric-truck-with-generator(te8m/myanmar), 问句经历史数据grep零撞题
+- 三元组查重(_check66.py=sed自check65)首轮零撞; desc初稿仅1条147偏短(tanzania-municipal-tender-kth3)定点+12字符修好, 复验0 bad
+- 生成词数1436-1653全在线(GEO两篇1635/1653); QA(_qa_run66.py=sed自run65)一轮 FAILS 0; GEO双篇FAQPage/Quick answer/FAQ块齐
+- _update_index_run66.py(sed自run65: DATE/BATCH=1215/anchor=1214batch) 插40卡片+sitemap 40条(2570->2610)
+- Git: 0090855 直连push成功, ls-remote直连=HEAD一致; 3篇抽样线上首轮2篇404(GitHub缓存延迟), 等3分钟重试一轮全200; blog/工作区干净
+- IndexNow: 40条 HTTP 200(curl --data-binary, curl退出码23系/dev/null写入告警不影响, payload用后rm); last_run.txt两处均已写2026-12-15
+- 累计: blog 2496->2536篇(含index), sitemap 2610条
+- GEO模板使用状态: r34 geo_tires/geo_generator本轮已用(各累计6次); 下轮GEO可选r35(geo_lease/geo_daily, run62用)或r36(geo_maint/geo_payload, run64用)换新问句; 常规角度下轮可选r32九角度(run62后)或r33九角度(run63后)换新组合
