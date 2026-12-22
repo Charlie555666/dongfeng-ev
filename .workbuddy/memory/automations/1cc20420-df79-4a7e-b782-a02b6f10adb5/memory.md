@@ -504,3 +504,62 @@
 - IndexNow: 40条 HTTP 200(curl --data-binary, curl退出码23系/dev/null写入告警不影响, payload用后rm); last_run.txt两处均已写2026-12-15
 - 累计: blog 2496->2536篇(含index), sitemap 2610条
 - GEO模板使用状态: r34 geo_tires/geo_generator本轮已用(各累计6次); 下轮GEO可选r35(geo_lease/geo_daily, run62用)或r36(geo_maint/geo_payload, run64用)换新问句; 常规角度下轮可选r32九角度(run62后)或r33九角度(run63后)换新组合
+
+## 2026-12-16 run67 ✅ 40/40 完成闭环
+- 角度包复用: _run67_data.py + _gen_run67.py, r35十角度(intermodal/supermarket/concrete/weighbridge/geofence/energy/grid/dispatch/bodybuild/scorecard, run61后复用全新组合) + r36 GEO(geo_maint/geo_payload, run64后)换新问句
+- 20车型/13市场/12角度; GEO 2篇新问句: how-often-do-electric-truck-brakes-need-replacing(kth3/pakistan) + does-a-full-load-cut-electric-truck-range-in-half(te8l/kazakhstan)
+- 查重修复: 括号三元组撞1处(kta1/uzbekistan/grid撞run59)→改morocco; slug撞1处(do-electric-trucks-need-oil-changes existed)→换brakes问句; 标题零撞
+- desc初稿31条137-149偏短, _patch_run67.py后缀梯子(8档)一轮修好, 复验0 bad
+- 生成词数1595-1696, GEO两篇1696/1746(初1788超限删29词); QA首轮1条GEO payload 1803超限→手工删29词句→1746, QA FAILS 0
+- _update_index_run67.py(sed自run66: DATE/BATCH=1216/anchor=1215batch) 插40卡片+sitemap 40条(2610->2650)
+- Git: 首次push被拒(远端多about-us提交e6a7c1a)→stash memory文件→rebase origin/main→代理10090 push成功; commit 0a3e739, ls-remote=HEAD一致; 3篇抽样线上首轮全200; blog/工作区干净(仅他任务memory改动)
+- IndexNow: 40条 HTTP 200(curl --data-binary, payload用后rm); last_run.txt两处均已写2026-12-16
+- 累计: blog 2536->2576篇(含index), sitemap 2650条
+- GEO模板使用状态: r36 geo_maint/geo_payload本轮已用(累计6/6); 下轮GEO可选r35(geo_lease/geo_daily, run62用)或r33(geo_smallfleet/geo_towing, run63用)换新问句; 常规角度下轮可选r36原生(run58后)或r32九角度(run62后)或r33九角度(run63后)换新组合
+
+## 2026-12-17 run68 ✅ 40/40 完成闭环
+- 角度包复用: _run68_data.py + _gen_run68.py, r32九角度(reliability/rental/warehouse/agriculture/livestock/microgrid/used/hub/realrange, run62后复用全新组合) + r33 GEO(geo_smallfleet/geo_towing, run63/65后)换新问句
+- 18车型/21市场/11角度; GEO 2篇新问句: can-owner-operators-afford-an-electric-truck(te8m/morocco) + does-towing-wear-out-an-electric-truck-faster(te8l/peru), 问句经文件名grep零撞题
+- 三元组查重(_check68.py=sed自check67)首轮零撞; kth1不在SPECS→两处改kt5m(uae-rental/bangladesh-warehouse); desc初稿11条145-161越界, python replace补丁(断言count==1)二轮清零, 复验0 bad
+- 生成词数1490-1633全在线(GEO两篇1633/1571); QA(_qa_run68.py=sed自run67)一轮 FAILS 0
+- _update_index_run68.py(sed自run67: DATE/BATCH=1217/anchor=1216batch) 插40卡片+sitemap 40条(2650->2690)
+- Git: commit a80a7f7, 直连push报unexpected disconnect假成功(up-to-date但远端仍是旧哈希!), 教训(63): push输出出现fatal后不能轻信up-to-date, 必须ls-remote实证; 代理10090重推成功, ls-remote=HEAD一致; 3篇抽样线上首轮404→等3分钟重试全200; blog/工作区干净, 无nul
+- IndexNow: 40条 HTTP 200(curl --data-binary, payload用后rm); last_run.txt两处均已写2026-12-17
+- 累计: blog 2576->2616篇(含index), sitemap 2690条
+- GEO模板使用状态: r33 geo_smallfleet/geo_towing本轮已用(各累计5/5次); 下轮GEO可选r35(geo_lease/geo_daily, run62用)或r36(geo_maint/geo_payload, run67用)或r34(geo_tires/geo_generator, run66用)换新问句; 常规角度下轮可选r36原生(run58后)或r33九角度(run63后)或r35十角度(run67后)换新组合
+
+## 2026-12-18 run69 ✅ 40/40 完成闭环
+- 同日防重: 到场last_run.txt两处均2026-12-17(与今日不同), 未撞车; 工作区仅memory改动无残留blog
+- 角度包复用: _run69_data.py + _gen_run69.py, r36原生十角度(nightops/telematics/service/chargemgmt/greenfinance/airquality/regen/depotlayout/sla/recruit, run64后复用全新组合) + r35 GEO(geo_lease/geo_daily, run62后)换新问句, 经PICK注入run36管线
+- 20车型/23市场/12角度; GEO 2篇新问句: is-leasing-an-electric-truck-cheaper-than-buying-in-africa(kt5j/nigeria) + what-is-the-real-daily-range-of-an-electric-truck(te8l/kenya), slug/title grep零撞题
+- 三元组查重(_check69.py导入全部_run*_data比对): 首轮1撞(kt1d/pakistan/airquality撞run36)→改jordan清零; desc初稿18条越界(2条超160+16条短于150), 定点重写一轮修好, 复验0 bad
+- 生成词数1634-1754全在线(GEO两篇1705/1754, 双口径余量足); QA(_qa_run69.py通用untracked版)一轮FAILS 0; GEO双篇Quick answer/问句H2 5个/FAQ 5条/FAQPage+BlogPosting双schema齐
+- _update_index_run69.py 插40卡片(<!--1218batch-->, 锚1217batch前)+sitemap 40条(2690->2730)
+- Git: commit 15c484a 直连push成功, ls-remote=HEAD=15c484a一致; 3篇抽样首轮全404(Pages缓存延迟)→sleep后二轮全200; 工作区零遗留blog文件
+- IndexNow: 40条 HTTP 200(curl --data-binary, payload用后rm); last_run.txt两处均已写2026-12-18
+- 累计: blog 2616->2656篇(含index), sitemap 2730条
+- GEO模板使用状态: r35 geo_lease/geo_daily本轮已用(累计各5次: run45/51/56/62+69); 下轮GEO可选r36(geo_maint/geo_payload, run67用)或r34(geo_tires/geo_generator, run66用)或r33(geo_smallfleet/geo_towing, run68用)换新问句; 常规角度下轮可选r35十角度(run67后)或r33九角度(run63后)或r32九角度(run68后)换新组合
+
+## 2026-12-22 run71 ✅ 40/40 完成闭环
+- 同日防重: last_run两处均2026-12-21, 未撞车; 工作区仅memory改动无blog残留
+- 角度包复用: _run71_data.py + _gen_run71.py, r36原生十角度(nightops/telematics/service/chargemgmt/greenfinance/airquality/regen/depotlayout/sla/recruit, run69后复用全新组合) + r36原生GEO(geo_maint/geo_payload, run67后)换新问句, 全原生无需PICK注入
+- 18车型/24市场/12角度; GEO 2篇新问句: how-do-you-maintain-an-electric-truck-in-dusty-mining-conditions(tz3v/south-africa) + how-do-electric-trucks-handle-maximum-payload-day-after-day(tz5y/kazakhstan), slug/title grep零撞题
+- 三元组查重(_check71.py)首轮2撞(colombia-clean-air-kt5m撞run64→myanmar, chile-regen-tz5y撞run58→dominican-republic)清零; desc三轮补丁(161→154, 149→155, 143→150+)后0 bad
+- 生成词数1635-1793全在线; GEO payload篇QA口径1813超限→删28词驾驶习惯句至1785; QA(_qa_run71.py)FAILS 0; GEO双篇Quick answer/问句H2/FAQ 5条/FAQPage+BlogPosting双schema齐
+- _update_index_run71.py 插40卡片(<!--1222batch-->, 锚1221batch前)+sitemap 40条(2770->2810)
+- Git: 130f3db 直连push超时300s→代理10090推送成功, ls-remote=HEAD一致; 3篇抽样线上首轮全200(无需重试); blog/工作区干净, 无nul
+- IndexNow: 40条 HTTP 200(git show --name-only HEAD取URL清单过滤index, payload用后rm); last_run.txt两处均已写2026-12-22
+- 累计: blog 2696->2736篇(含index), sitemap 2810条
+- GEO模板使用状态: r36 geo_maint/geo_payload本轮已用(各累计7次); 下轮GEO可选r35(geo_lease/geo_daily, run69用)或r34(geo_tires/geo_generator, run70用)或r33(geo_smallfleet/geo_towing, run68用)换新问句; 常规角度下轮可选r35十角度(run70后)或r33九角度(run63后)或r32九角度(run68后)换新组合
+
+## 2026-12-21 run70 ✅ 40/40 完成闭环
+- 同日防重: last_run两处均2026-12-18, 未撞车; 工作区仅memory改动
+- 角度包复用: _run70_data.py + _gen_run70.py, r35十角度(intermodal/supermarket/concrete/weighbridge/geofence/energy/grid/dispatch/bodybuild/scorecard, run67后复用全新组合) + r34 GEO(geo_tires/geo_generator, run66后)换新问句经PICK注入run36管线(GEO_FAQ同步注入)
+- 20车型/19市场/12角度; GEO 2篇新问句: how-much-does-tire-choice-affect-electric-truck-range(kt5j/south-africa) + is-generator-charging-bad-for-an-electric-truck-battery(te8p/myanmar), slug/title grep零撞题
+- 三元组查重(_check70.py)首轮6撞(tz8j saudi concrete/tz3v ghana weighbridge/tz3z dominican geofence/kta1 uzbekistan grid/kt3e vietnam bodybuild/geo_tires tz3v south-africa)→_patch70.py改市场/车型(qatar/tanzania/philippines/pakistan/philippines/kt5j); 二轮1撞(tz3v tanzania weighbridge撞run35/61)→_patch70b.py改morocco清零; desc两轮补丁(梯子+定点重写)后0 bad
+- 生成词数1597-1697全在线(GEO两篇1640/1654); QA(_qa_run70.py通用untracked版)一轮FAILS 0
+- _update_index_run70.py 插40卡片(<!--1221batch-->, 锚1218batch前)+sitemap 40条(2730->2770)
+- Git: aee4cf2 直连Recv failure→代理10090推送成功, ls-remote直连失败→代理验证=HEAD一致; 3篇抽样线上首轮全200(无需重试); blog/工作区干净, 无nul
+- IndexNow: 40条 HTTP 200(python构建payload到库内文件, curl --data-binary, 用后rm); last_run.txt两处均已写2026-12-21
+- 累计: blog 2656->2696篇(含index), sitemap 2770条
+- GEO模板使用状态: r34 geo_tires/geo_generator本轮已用(各累计7次); 下轮GEO可选r36(geo_maint/geo_payload, run67用)或r33(geo_smallfleet/geo_towing, run68用)或r35(geo_lease/geo_daily, run69用)换新问句; 常规角度下轮可选r36原生(run69后)或r33九角度(run63后)或r32九角度(run68后)换新组合
