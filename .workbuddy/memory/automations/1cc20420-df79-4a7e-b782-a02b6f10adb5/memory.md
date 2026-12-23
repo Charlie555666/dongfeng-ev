@@ -563,3 +563,15 @@
 - IndexNow: 40条 HTTP 200(python构建payload到库内文件, curl --data-binary, 用后rm); last_run.txt两处均已写2026-12-21
 - 累计: blog 2656->2696篇(含index), sitemap 2770条
 - GEO模板使用状态: r34 geo_tires/geo_generator本轮已用(各累计7次); 下轮GEO可选r36(geo_maint/geo_payload, run67用)或r33(geo_smallfleet/geo_towing, run68用)或r35(geo_lease/geo_daily, run69用)换新问句; 常规角度下轮可选r36原生(run69后)或r33九角度(run63后)或r32九角度(run68后)换新组合
+
+## 2026-12-23 run72 ✅ 40/40 完成闭环
+- 同日防重: last_run两处均2026-12-22, 未撞车; 工作区仅他任务memory改动
+- 角度包复用: _run72_data.py + _gen_run72.py, r33九角度(repower/subscription/tradein/transmission/scope3/fishery/forestry/ftz/parcel, run63后复用全新组合) + r35 GEO(geo_lease/geo_daily, run69后)换新问句经PICK注入run36管线
+- 16车型/28市场/11角度; GEO 2篇新问句: how-much-deposit-do-you-need-to-lease-an-electric-truck(te8m/colombia) + can-an-electric-truck-run-two-delivery-shifts-a-day(kt5m/vietnam), slug/title grep零撞题
+- 三元组查重(_check72.py)三轮修复: 首轮5撞(fishery philippines+tanzania/ftz mexico+kazakhstan/parcel nigeria), Edit工具5处只落1处(教训35/50/60再重现: data文件市场修改一律python replace+断言count==1), _patch72.py修好4处; 二轮fishery-thailand又撞run46→改vietnam清零
+- desc初稿40条全150-160一次通过(延续152-158写法, 零patch); 生成词数1493-1757全在线(GEO两篇1705/1757余量充足); QA(_qa_run72.py=sed自run71)一轮 FAILS 0
+- _update_index_run72.py(sed自run71, BATCH="1223"单独sed -i, 锚1222batch) 插40卡片+sitemap 40条(2810->2850)
+- Git: 4993542 直连push成功, ls-remote=HEAD一致; 3篇抽样线上首轮全404→等180s重试全200; blog/工作区干净, 无nul
+- IndexNow: 40条 HTTP 200(git show --name-only HEAD取URL清单过滤index, payload用后rm); last_run.txt两处均已写2026-12-23
+- 累计: blog 2736->2776篇(含index), sitemap 2850条
+- GEO模板使用状态: r35 geo_lease/geo_daily本轮已用(各累计6次: run35/40/45/51/56/62/69+72); 下轮GEO可选r36(geo_maint/geo_payload, run71用)或r34(geo_tires/geo_generator, run70用)或r33(geo_smallfleet/geo_towing, run68用)换新问句; 常规角度下轮可选r32九角度(run68后)或r36原生(run71后)或r35十角度(run70后)换新组合
